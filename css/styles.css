@@ -145,7 +145,8 @@ img {
 }
 
 .nav-links a {
-    padding: 9px 13px;
+    padding: 9px 10px;
+    white-space: nowrap;
     border-radius: 999px;
     color: var(--muted);
     font-size: 0.88rem;
@@ -1002,7 +1003,8 @@ h3 {
 
 /* -------------------------------- Responsive -------------------------------- */
 
-@media (max-width: 920px) {
+/* The full nav row needs about 1240px; below that it collapses into the menu. */
+@media (max-width: 1240px) {
     .nav-toggle {
         display: block;
     }
@@ -1033,7 +1035,9 @@ h3 {
     .nav-links a {
         border-radius: var(--radius-control);
     }
+}
 
+@media (max-width: 920px) {
     .hero,
     .split-section,
     .product-card {

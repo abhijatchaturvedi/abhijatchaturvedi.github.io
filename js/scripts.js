@@ -90,11 +90,8 @@ if ("IntersectionObserver" in window && sections.length && navItems.length) {
                     return;
                 }
 
-                /* data-nav lets several sections share one nav link (Products + Projects). */
-                const navKey = entry.target.dataset.nav || entry.target.id;
                 navItems.forEach((item) => {
-                    const itemKey = item.dataset.nav || item.getAttribute("href").slice(1);
-                    item.classList.toggle("active", itemKey === navKey);
+                    item.classList.toggle("active", item.getAttribute("href") === `#${entry.target.id}`);
                 });
             });
         },
