@@ -819,6 +819,102 @@ h3 {
     font-weight: 500;
 }
 
+/* -------------------------------- Products -------------------------------- */
+
+.product-list {
+    display: grid;
+    gap: 18px;
+}
+
+.product-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+}
+
+.product-video {
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    background: #06121f;
+}
+
+.product-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.video-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: rgb(6 18 31 / 0.25);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.video-play[hidden] {
+    display: none;
+}
+
+.video-play i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    padding-left: 5px;
+    border-radius: 50%;
+    color: #ffffff;
+    background: linear-gradient(180deg, #3fbdf8, #0284c7);
+    box-shadow: 0 10px 28px -6px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.35);
+    font-size: 1.5rem;
+    transition: transform 0.2s ease;
+}
+
+.video-play:hover,
+.video-play:focus-visible {
+    background: rgb(6 18 31 / 0.1);
+}
+
+.video-play:focus-visible {
+    outline-offset: -4px;
+}
+
+.video-play:hover i,
+.video-play:focus-visible i {
+    transform: scale(1.06);
+}
+
+.product-body {
+    padding: 32px;
+}
+
+.product-body h3 {
+    font-size: 1.45rem;
+}
+
+.product-body p {
+    color: var(--muted);
+}
+
+.product-body .tag-list {
+    margin: 20px 0 26px;
+}
+
 /* -------------------------------- Research/work list -------------------------------- */
 
 .work-list {
@@ -939,7 +1035,8 @@ h3 {
     }
 
     .hero,
-    .split-section {
+    .split-section,
+    .product-card {
         grid-template-columns: 1fr;
     }
 
@@ -1068,6 +1165,11 @@ h3 {
 html.custom-cursor,
 html.custom-cursor * {
     cursor: none !important;
+}
+
+/* The custom cursor can't draw above a fullscreen video, so videos keep the native one. */
+html.custom-cursor video {
+    cursor: auto !important;
 }
 
 .cursor-spot {

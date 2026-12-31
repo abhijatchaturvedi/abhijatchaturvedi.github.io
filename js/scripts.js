@@ -90,8 +90,11 @@ if ("IntersectionObserver" in window && sections.length && navItems.length) {
                     return;
                 }
 
+                /* data-nav lets several sections share one nav link (Products + Projects). */
+                const navKey = entry.target.dataset.nav || entry.target.id;
                 navItems.forEach((item) => {
-                    item.classList.toggle("active", item.getAttribute("href") === `#${entry.target.id}`);
+                    const itemKey = item.dataset.nav || item.getAttribute("href").slice(1);
+                    item.classList.toggle("active", itemKey === navKey);
                 });
             });
         },
@@ -167,7 +170,31 @@ const revealItems = (container) => {
     });
 };
 
-document.querySelectorAll(".timeline, .card-grid, .work-list").forEach(revealItems);
+document.querySelectorAll(".timeline, .card-grid, .work-list, .product-list").forEach(revealItems);
+
+/* Large play button over each product video; the native controls take over once it starts. */
+document.querySelectorAll(".product-video").forEach((wrapper) => {
+    const video = wrapper.querySelector("video");
+    const playButton = wrapper.querySelector(".video-play");
+
+    if (!video || !playButton) {
+        return;
+    }
+
+    video.controls = false;
+    playButton.hidden = false;
+    playButton.addEventListener("click", () => {
+        video.controls = true;
+        video.focus();
+        video.play().catch(() => {
+            /* playback blocked or failed - the native controls are still available */
+        });
+    });
+    video.addEventListener("play", () => {
+        video.controls = true;
+        playButton.hidden = true;
+    });
+});
 
 const formatUpdatedDate = (dateString) =>
     new Intl.DateTimeFormat("en", {

@@ -48,7 +48,7 @@
                     <a href="#skills">Skills</a>
                     <a href="#education">Education</a>
                     <a href="#research">Research & IP</a>
-                    <a href="#projects">Projects</a>
+                    <a href="#products" data-nav="projects">Projects</a>
                     <a href="#github-repos">GitHub</a>
                     <a href="#devto-posts">Tech Writing</a>
                     <a href="#medium-posts">Literature</a>
@@ -79,6 +79,10 @@
                         <a class="button secondary" href="Abhijat_CV.pdf" download="Abhijat_CV.pdf" target="_blank" rel="noopener noreferrer">
                             <i class="fas fa-file-download" aria-hidden="true"></i>
                             Download CV
+                        </a>
+                        <a class="button secondary" href="#products">
+                            <i class="fas fa-play" aria-hidden="true"></i>
+                            Watch AskVote
                         </a>
                     </div>
                 </div>
@@ -294,6 +298,41 @@
                             <p class="meta">Copyright | 2020</p>
                             <h3>RaktBot: An AI Based Citizen Centric Chatbot for Blood Related Services</h3>
                             <p>Abhijat Chaturvedi and co-authors</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section data-reveal class="section" id="products" data-nav="projects">
+                <div class="section-heading wide">
+                    <p class="eyebrow">Products</p>
+                    <h2>Things I have built</h2>
+                </div>
+                <div class="product-list">
+                    <article class="product-card">
+                        <div class="product-video">
+                            <video controls playsinline preload="none" width="1280" height="720" poster="assets/video/askvote-pitch-poster.jpg" aria-label="AskVote product video">
+                                <source src="assets/video/askvote-pitch.mp4" type="video/mp4" />
+                                <track kind="captions" src="assets/video/askvote-pitch.en.vtt" srclang="en" label="English" />
+                                <a href="assets/video/askvote-pitch.mp4">Watch the AskVote video</a>
+                            </video>
+                            <button class="video-play" type="button" aria-label="Play the AskVote video" hidden>
+                                <i class="fas fa-play" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="product-body">
+                            <h3>AskVote</h3>
+                            <p>An online voting platform for elections and polls. Voters verify with a one-time code and vote from their phone, while organizers follow turnout and results live.</p>
+                            <p>Ballots stay secret because names and votes are never linked, repeat votes are blocked, and every action goes into an audit log.</p>
+                            <div class="tag-list" aria-label="AskVote features">
+                                <span>Secret ballot</span>
+                                <span>Live results</span>
+                                <span>Audit log</span>
+                            </div>
+                            <a class="button primary" href="https://askvote.vercel.app" target="_blank" rel="noopener noreferrer">
+                                Visit AskVote
+                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </article>
                 </div>

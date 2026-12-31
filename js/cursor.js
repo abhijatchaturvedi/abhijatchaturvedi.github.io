@@ -12,7 +12,7 @@
     }
 
     const BUTTON_TARGETS = 'a[href], button, .button, [role="button"], summary';
-    const CARD_TARGETS = ".info-card, .timeline-card, .work-item, .repo-card, .profile-panel, .contact-card, .stats-grid div";
+    const CARD_TARGETS = ".info-card, .timeline-card, .work-item, .repo-card, .product-card, .profile-panel, .contact-card, .stats-grid div";
 
     const layer = document.createElement("div");
     layer.setAttribute("aria-hidden", "true");
@@ -78,6 +78,11 @@
         if (e.pointerType === "touch") return;
         px = e.clientX;
         py = e.clientY;
+        /* Videos use the native pointer, which also keeps working in fullscreen. */
+        if (e.target instanceof HTMLVideoElement) {
+            if (state.shown) hide();
+            return;
+        }
         if (!state.shown) {
             state.rx = state.dx = state.sx = px;
             state.ry = state.dy = state.sy = py;
